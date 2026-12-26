@@ -1,0 +1,49 @@
+name: Build
+
+# Every push to main and every pull request gets an APK so changes can be
+# installed and tested on a phone without building locally.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Android SDK packages
+        shell: bash
+        run: |
+          (yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install \
+            "platforms;android-36" \
+            "build-tools;35.0.0" > /dev/null
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Build APK
+        run: |
+          ./gradlew :app:assembleDebug --stacktrace
+          cp app/build/outputs/apk/debug/app-debug.apk Quartz-debug.apk
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Quartz-debug-${{ github.sha }}
+          path: Quartz-debug.apk
+          retention-days: 14
+          if-no-files-found: error
