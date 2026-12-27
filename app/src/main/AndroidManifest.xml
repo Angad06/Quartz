@@ -241,6 +241,151 @@
                 android:resource="@xml/liquid_glass_widget_vinyl_mini_info" />
         </receiver>
 
+        <!-- Non-music Liquid Glass widgets -->
+        <receiver
+            android:name=".widget.GlassDigitalClockWidget"
+            android:exported="true"
+            android:label="Glass Digital Clock">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/glass_widget_digital_clock_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.GlassWorldClockWidget"
+            android:exported="true"
+            android:label="Glass World Clock">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/glass_widget_world_clock_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.GlassAnalogClockWidget"
+            android:exported="true"
+            android:label="Glass Analog Clock">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/glass_widget_analog_clock_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.GlassBatteryWidget"
+            android:exported="true"
+            android:label="Glass Battery">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/glass_widget_battery_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.GlassDeviceInfoWidget"
+            android:exported="true"
+            android:label="Glass Device Info">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/glass_widget_device_info_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.GlassQuickTogglesWidget"
+            android:exported="true"
+            android:label="Glass Quick Toggles">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/glass_widget_quick_toggles_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.GlassWeatherWidget"
+            android:exported="true"
+            android:label="Glass Weather">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/glass_widget_weather_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.GlassWeatherForecastWidget"
+            android:exported="true"
+            android:label="Glass 3-Day Forecast">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/glass_widget_weather_forecast_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.GlassYearProgressWidget"
+            android:exported="true"
+            android:label="Glass Year Progress">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/glass_widget_year_progress_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.GlassCalendarTodoWidget"
+            android:exported="true"
+            android:label="Glass Calendar &amp; To-Do">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/glass_widget_calendar_todo_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.GlassSearchWidget"
+            android:exported="true"
+            android:label="Glass Search">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/glass_widget_search_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.GlassPhotoFrameWidget"
+            android:exported="true"
+            android:label="Glass Photo Frame">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/glass_widget_photo_frame_info" />
+        </receiver>
+
     </application>
 
 </manifest>
